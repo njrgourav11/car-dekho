@@ -1,19 +1,16 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
-import { Car } from "../../types";
+import connectDB from "../../../lib/db";
+import CarModel from "../../../models/Car";
 
 export async function GET(request: Request) {
   try {
+    await connectDB();
+
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
 
-    const filePath = path.join(process.cwd(), "data", "cars.json");
-    const fileData = fs.readFileSync(filePath, "utf8");
-    const cars: Car[] = JSON.parse(fileData);
-
     if (id) {
-      const car = cars.find((c) => c.id === id);
+      const car = await CarModel.findOne({ id });
       if (!car) {
         return NextResponse.json({ error: "Car not found" }, { status: 404 });
       }
@@ -26,40 +23,34 @@ export async function GET(request: Request) {
     const type = searchParams.get("type");
     const maxPrice = searchParams.get("maxPrice") ? Number(searchParams.get("maxPrice")) : null;
 
-    let filteredCars = cars;
+    let filter: any = {};
 
     if (query) {
-      filteredCars = filteredCars.filter(
-        (c) =>
-          c.make.toLowerCase().includes(query) ||
-          c.model.toLowerCase().includes(query) ||
-          c.features.some((f) => f.toLowerCase().includes(query))
-      );
+      filter.$or = [
+        { make: { $regex: query, $options: "i" } },
+        { model: { $regex: query, $options: "i" } },
+        { features: { $regex: query, $options: "i" } },
+      ];
     }
 
     if (make && make !== "all") {
-      filteredCars = filteredCars.filter(
-        (c) => c.make.toLowerCase() === make.toLowerCase()
-      );
+      filter.make = { $regex: new RegExp(`^${make}$`, "i") };
     }
 
     if (fuelType && fuelType !== "all") {
-      filteredCars = filteredCars.filter(
-        (c) => c.fuelType.toLowerCase() === fuelType.toLowerCase()
-      );
+      filter.fuelType = { $regex: new RegExp(`^${fuelType}$`, "i") };
     }
 
     if (type && type !== "all") {
-      filteredCars = filteredCars.filter(
-        (c) => c.type.toLowerCase() === type.toLowerCase()
-      );
+      filter.type = { $regex: new RegExp(`^${type}$`, "i") };
     }
 
     if (maxPrice) {
-      filteredCars = filteredCars.filter((c) => c.price <= maxPrice);
+      filter.price = { $lte: maxPrice };
     }
 
-    return NextResponse.json(filteredCars);
+    const cars = await CarModel.find(filter);
+    return NextResponse.json(cars);
   } catch (error) {
     console.error("Error in /api/cars:", error);
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });

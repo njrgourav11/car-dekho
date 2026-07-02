@@ -1,62 +1,64 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
-import { Car, UserPreferences, RecommendationResult } from "../../types";
+import connectDB from "../../../lib/db";
+import CarModel from "../../../models/Car";
+import { UserPreferences, RecommendationResult } from "../../types";
 
 export async function POST(request: Request) {
   try {
+    await connectDB();
+
     const preferences: UserPreferences = await request.json();
     const { useCase, fuelType, budget, priority, seating } = preferences;
 
-    const filePath = path.join(process.cwd(), "data", "cars.json");
-    const fileData = fs.readFileSync(filePath, "utf8");
-    const cars: Car[] = JSON.parse(fileData);
+    const cars = await CarModel.find({});
 
-    const recommendations: RecommendationResult[] = cars.map((car) => {
+    const recommendations: RecommendationResult[] = cars.map((carDoc) => {
+      // Convert mongoose doc to plain object matching types
+      const car = carDoc.toObject();
       let score = 0;
       const reasons: string[] = [];
 
-      // 1. Budget Score (Max 25 pts)
+      // 1. Budget Score in INR Lakhs (Max 25 pts)
       let budgetScore = 0;
-      if (budget === "under-30k") {
-        if (car.price <= 30000) {
+      if (budget === "under-10l") {
+        if (car.price <= 10) {
           budgetScore = 25;
-          reasons.push(`Highly affordable choice under $30k (Price: $${car.price.toLocaleString()})`);
-        } else if (car.price <= 35000) {
+          reasons.push(`Very budget-friendly under ₹10 Lakhs (Price: ₹${car.price}L)`);
+        } else if (car.price <= 12.5) {
           budgetScore = 15;
-          reasons.push(`Slightly above your $30k budget (Price: $${car.price.toLocaleString()})`);
+          reasons.push(`Slightly above ₹10L budget (Price: ₹${car.price}L)`);
         } else {
           budgetScore = 2;
         }
-      } else if (budget === "30k-50k") {
-        if (car.price >= 30000 && car.price <= 50000) {
+      } else if (budget === "10l-20l") {
+        if (car.price >= 10 && car.price <= 20) {
           budgetScore = 25;
-          reasons.push(`Right in your $30k-$50k sweet spot (Price: $${car.price.toLocaleString()})`);
-        } else if (car.price < 30000) {
+          reasons.push(`Right in your ₹10L-₹20L range (Price: ₹${car.price}L)`);
+        } else if (car.price < 10) {
           budgetScore = 20;
-          reasons.push(`Under budget, saving you money (Price: $${car.price.toLocaleString()})`);
-        } else if (car.price <= 58000) {
+          reasons.push(`Under budget, saving you money (Price: ₹${car.price}L)`);
+        } else if (car.price <= 23) {
           budgetScore = 10;
-          reasons.push(`Slightly exceeds your $50k cap (Price: $${car.price.toLocaleString()})`);
+          reasons.push(`Slightly exceeds your ₹20L cap (Price: ₹${car.price}L)`);
         }
-      } else if (budget === "50k-80k") {
-        if (car.price >= 50000 && car.price <= 80000) {
+      } else if (budget === "20l-35l") {
+        if (car.price >= 20 && car.price <= 35) {
           budgetScore = 25;
-          reasons.push(`Fits your premium budget of $50k-$80k (Price: $${car.price.toLocaleString()})`);
-        } else if (car.price < 50000 && car.price >= 40000) {
+          reasons.push(`Fits your premium budget of ₹20L-₹35L (Price: ₹${car.price}L)`);
+        } else if (car.price < 20 && car.price >= 15) {
           budgetScore = 18;
-          reasons.push(`Below your $50k budget floor, providing value (Price: $${car.price.toLocaleString()})`);
-        } else if (car.price > 80000 && car.price <= 90000) {
+          reasons.push(`Below ₹20L, saving some premium budget (Price: ₹${car.price}L)`);
+        } else if (car.price > 35 && car.price <= 43) {
           budgetScore = 8;
-          reasons.push(`Premium price slightly over $80k (Price: $${car.price.toLocaleString()})`);
+          reasons.push(`Premium price slightly over ₹35 Lakhs (Price: ₹${car.price}L)`);
         }
       } else if (budget === "luxury") {
-        if (car.price >= 80000) {
+        if (car.price >= 35) {
           budgetScore = 25;
-          reasons.push(`Luxury class vehicle (Price: $${car.price.toLocaleString()})`);
-        } else if (car.price >= 60000) {
+          reasons.push(`Luxury class segment (Price: ₹${car.price}L)`);
+        } else if (car.price >= 25) {
           budgetScore = 18;
-          reasons.push(`High-end vehicle near your luxury expectations (Price: $${car.price.toLocaleString()})`);
+          reasons.push(`High-end mid SUV near your luxury target (Price: ₹${car.price}L)`);
         } else {
           budgetScore = 5;
         }
@@ -67,7 +69,7 @@ export async function POST(request: Request) {
       let useCaseScore = 5;
       if (car.useCases.includes(useCase)) {
         useCaseScore = 20;
-        reasons.push(`Excellent match for your primary use case: ${useCase}`);
+        reasons.push(`Perfect for your use case: ${useCase}`);
       }
       score += useCaseScore;
 
@@ -98,7 +100,7 @@ export async function POST(request: Request) {
         priorityValue = car.scores.safety;
         priorityScore = priorityValue * 2;
         if (priorityValue >= 9.0) {
-          reasons.push(`Outstanding safety rating: ${car.specs.safety}/5 stars (Safety Score: ${priorityValue}/10)`);
+          reasons.push(`Outstanding Global NCAP safety: ${car.specs.safety} Stars`);
         }
       } else if (priority === "Technology") {
         priorityValue = car.scores.tech;
@@ -107,20 +109,20 @@ export async function POST(request: Request) {
           reasons.push(`Leading-edge technology features (Tech Score: ${priorityValue}/10)`);
         }
       } else if (priority === "Fuel Efficiency") {
-        priorityValue = car.scores.value; // using value score as proxy or checking MPG/range
+        priorityValue = car.scores.value; // using value score as proxy
         priorityScore = priorityValue * 2;
-        reasons.push(`Highly optimized for fuel efficiency and range: ${car.specs.mileage}`);
+        reasons.push(`Highly optimized fuel economy: ${car.specs.mileage}`);
       } else if (priority === "Performance") {
         priorityValue = car.scores.performance;
         priorityScore = priorityValue * 2;
-        if (priorityValue >= 8.5) {
+        if (priorityValue >= 8.0) {
           reasons.push(`Thrilling performance: ${car.specs.horsepower} HP, 0-60 in ${car.specs.acceleration}`);
         }
       } else if (priority === "Comfort") {
         priorityValue = car.scores.comfort;
         priorityScore = priorityValue * 2;
         if (priorityValue >= 9.0) {
-          reasons.push(`Luxurious comfort and top-tier ride quality (Comfort Score: ${priorityValue}/10)`);
+          reasons.push(`Luxurious comfort and top-tier ride compliance`);
         }
       }
       score += priorityScore;
@@ -134,7 +136,7 @@ export async function POST(request: Request) {
           reasons.push(`Intimate seating for ${seats} occupants`);
         } else if (seats === 5) {
           seatingScore = 10;
-          reasons.push(`Slightly larger seating capacity (${seats} seats) than requested`);
+          reasons.push(`Slightly larger seating capacity (${seats} seats)`);
         }
       } else if (seating === "5") {
         if (seats === 5) {
@@ -161,11 +163,10 @@ export async function POST(request: Request) {
       return {
         car,
         matchScore: finalScore,
-        matchReasons: reasons.slice(0, 3) // Return top 3 reasons
+        matchReasons: reasons.slice(0, 3),
       };
     });
 
-    // Sort by match score descending
     const sortedRecommendations = recommendations.sort((a, b) => b.matchScore - a.matchScore);
 
     return NextResponse.json(sortedRecommendations);
