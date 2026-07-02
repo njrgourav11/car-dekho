@@ -1,0 +1,646 @@
+[
+  {
+    "id": "toyota-rav4-hybrid",
+    "make": "Toyota",
+    "model": "RAV4 Hybrid",
+    "variant": "XLE AWD",
+    "price": 33225,
+    "type": "SUV",
+    "fuelType": "Hybrid",
+    "image": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 219,
+      "acceleration": "7.4s",
+      "seating": 5,
+      "cargo": 37.6,
+      "mileage": "41 mpg City / 38 mpg Hwy",
+      "safety": 5
+    },
+    "features": ["AWD", "Apple CarPlay", "Adaptive Cruise Control", "Lane Keep Assist", "Heated Seats", "Blind Spot Monitor"],
+    "useCases": ["Commute", "Family", "Adventure"],
+    "values": ["Fuel Efficiency", "Safety", "Value"],
+    "scores": {
+      "performance": 7.5,
+      "comfort": 8.0,
+      "value": 9.0,
+      "tech": 7.8,
+      "safety": 9.5
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "Unmatched Efficiency and Utility",
+        "content": "Averages 40 mpg easily. The trunk space is massive, fits all my camping gear and the dog. AWD handles snowy commutes beautifully.",
+        "author": "Sarah M."
+      },
+      {
+        "rating": 4,
+        "title": "Great daily driver, slightly noisy engine",
+        "content": "Extremely reliable and practical. The engine can groan under hard acceleration, but that's a small trade-off for the hybrid savings.",
+        "author": "Marcus D."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Excellent fuel economy", "Spacious cargo area", "Reliable safety features"],
+      "negatives": ["Engine drone at high RPMs", "Basic interior materials"]
+    }
+  },
+  {
+    "id": "tesla-model-y",
+    "make": "Tesla",
+    "model": "Model Y",
+    "variant": "Long Range AWD",
+    "price": 47990,
+    "type": "SUV",
+    "fuelType": "Electric",
+    "image": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 384,
+      "acceleration": "4.8s",
+      "seating": 5,
+      "cargo": 76.2,
+      "mileage": "308 miles range",
+      "safety": 5
+    },
+    "features": ["AWD", "Autopilot", "Panoramic Glass Roof", "15-inch Touchscreen", "Heated Steering Wheel", "Over-the-air Updates"],
+    "useCases": ["Commute", "Family", "Performance"],
+    "values": ["Technology", "Performance", "Safety"],
+    "scores": {
+      "performance": 9.0,
+      "comfort": 8.2,
+      "value": 8.0,
+      "tech": 9.8,
+      "safety": 9.8
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "The future of family haulers",
+        "content": "The storage space under the floor and the frunk is incredible. Acceleration is sports-car fast. Charging network makes road trips a breeze.",
+        "author": "David K."
+      },
+      {
+        "rating": 4,
+        "title": "Incredible tech, slightly firm ride",
+        "content": "Software is unparalleled, autopilot takes all the stress out of traffic. The suspension feels stiff compared to traditional crossovers.",
+        "author": "Elena R."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Stellar software & autopilot", "Massive storage (frunk + subtrunk)", "Supercharger network"],
+      "negatives": ["Stiff ride quality", "No physical buttons"]
+    }
+  },
+  {
+    "id": "honda-civic",
+    "make": "Honda",
+    "model": "Civic",
+    "variant": "Sport Sedan",
+    "price": 25050,
+    "type": "Sedan",
+    "fuelType": "Petrol",
+    "image": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 158,
+      "acceleration": "8.2s",
+      "seating": 5,
+      "cargo": 14.8,
+      "mileage": "30 mpg City / 37 mpg Hwy",
+      "safety": 5
+    },
+    "features": ["Apple CarPlay", "Adaptive Cruise Control", "Lane Keep Assist", "Keyless Entry", "LED Headlights"],
+    "useCases": ["Commute"],
+    "values": ["Value", "Fuel Efficiency", "Safety"],
+    "scores": {
+      "performance": 7.2,
+      "comfort": 8.0,
+      "value": 9.5,
+      "tech": 7.5,
+      "safety": 9.2
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "Unbeatable value for money",
+        "content": "Gas mileage is great, styling looks modern and sporty, and the interior feels way more premium than the price suggests.",
+        "author": "Alex T."
+      },
+      {
+        "rating": 4,
+        "title": "Solid commuter, a bit slow",
+        "content": "Very comfortable ride. The base engine is reliable but sluggish when trying to pass on the highway. Sport mode helps slightly.",
+        "author": "Chris B."
+      }
+    ],
+    "sentiment": {
+      "positives": ["High-quality cabin design", "Excellent fuel economy", "Sharp handling"],
+      "negatives": ["Sluggish base engine", "Road noise at highway speeds"]
+    }
+  },
+  {
+    "id": "ford-f150-lightning",
+    "make": "Ford",
+    "model": "F-150 Lightning",
+    "variant": "Lariat AWD",
+    "price": 69995,
+    "type": "Pickup",
+    "fuelType": "Electric",
+    "image": "https://images.unsplash.com/photo-1625235337200-40e947d17466?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 580,
+      "acceleration": "4.1s",
+      "seating": 5,
+      "cargo": 52.8,
+      "mileage": "320 miles range",
+      "safety": 5
+    },
+    "features": ["AWD", "Pro Power Onboard", "Mega Power Frunk", "15.5-inch Touchscreen", "Leather seats", "BlueCruise hands-free driving"],
+    "useCases": ["Adventure", "Performance", "Utility"],
+    "values": ["Performance", "Technology"],
+    "scores": {
+      "performance": 9.2,
+      "comfort": 8.8,
+      "value": 7.2,
+      "tech": 9.0,
+      "safety": 9.0
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "A power station on wheels",
+        "content": "Used the Pro Power outlet to run our whole campsite and a projector. The front trunk is massive and keeps things dry. Acceleration is wild.",
+        "author": "Greg S."
+      },
+      {
+        "rating": 4,
+        "title": "Best truck I've owned, range drops with towing",
+        "content": "Whisper quiet, comfortable interior. Hooking up my 6,000 lbs trailer cut the range in half, so plan your routes carefully.",
+        "author": "Robert T."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Highly useful front trunk", "Excellent backup generator ability", "Incredible performance"],
+      "negatives": ["Significant towing range loss", "High price point"]
+    }
+  },
+  {
+    "id": "porsche-taycan",
+    "make": "Porsche",
+    "model": "Taycan",
+    "variant": "4S",
+    "price": 118500,
+    "type": "Sedan",
+    "fuelType": "Electric",
+    "image": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 530,
+      "acceleration": "3.8s",
+      "seating": 4,
+      "cargo": 14.3,
+      "mileage": "235 miles range",
+      "safety": 4
+    },
+    "features": ["AWD", "Adaptive Air Suspension", "Curved Digital Dash", "Performance Battery Plus", "Sport Chrono Package"],
+    "useCases": ["Performance", "Commute"],
+    "values": ["Performance", "Technology"],
+    "scores": {
+      "performance": 9.8,
+      "comfort": 9.0,
+      "value": 6.0,
+      "tech": 9.2,
+      "safety": 8.5
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "An EV that drives like a proper Porsche",
+        "content": "Handling is sublime, sits flat in corners. Charging speeds are super fast on 350kW chargers. Truly high-end craftmanship inside.",
+        "author": "Stefan H."
+      },
+      {
+        "rating": 4,
+        "title": "Breathtaking but expensive options",
+        "content": "Stunning car, but the options list is typical Porsche. You have to pay extra for basic items that should be standard.",
+        "author": "Julian M."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Legendary handling and steering", "Ultra-fast charging speed", "Outstanding interior build"],
+      "negatives": ["Pricey packages/options", "Mediocre EV range"]
+    }
+  },
+  {
+    "id": "kia-telluride",
+    "make": "Kia",
+    "model": "Telluride",
+    "variant": "SX Prestige AWD",
+    "price": 50890,
+    "type": "SUV",
+    "fuelType": "Petrol",
+    "image": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 291,
+      "acceleration": "7.0s",
+      "seating": 7,
+      "cargo": 21.0,
+      "mileage": "18 mpg City / 24 mpg Hwy",
+      "safety": 5
+    },
+    "features": ["AWD", "3-Row Seating", "Nappa Leather seats", "Dual Sunroofs", "Harman Kardon Audio", "Heated and Ventilated 2nd Row"],
+    "useCases": ["Family", "Adventure"],
+    "values": ["Safety", "Comfort", "Value"],
+    "scores": {
+      "performance": 7.8,
+      "comfort": 9.4,
+      "value": 9.2,
+      "tech": 8.8,
+      "safety": 9.6
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "Luxury vehicle masquerading as a Kia",
+        "content": "Third row is actually usable for adults. The ride quality is velvety smooth, and safety features are top notch. Amazing value compared to luxury brands.",
+        "author": "Brooke L."
+      },
+      {
+        "rating": 5,
+        "title": "Perfect Family Road Tripper",
+        "content": "Loads of USB ports, rear seats are heated and cooled. Kids love it. Road noise is virtually non-existent.",
+        "author": "Justin W."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Exceptional room in all 3 rows", "Premium cabin feel", "Packed standard features list"],
+      "negatives": ["Fuel consumption is quite high", "Somewhat soft steering feel"]
+    }
+  },
+  {
+    "id": "toyota-prius",
+    "make": "Toyota",
+    "model": "Prius",
+    "variant": "Limited",
+    "price": 34465,
+    "type": "Hatchback",
+    "fuelType": "Hybrid",
+    "image": "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 196,
+      "acceleration": "7.2s",
+      "seating": 5,
+      "cargo": 20.3,
+      "mileage": "52 mpg City / 52 mpg Hwy",
+      "safety": 5
+    },
+    "features": ["Apple CarPlay", "JBL Premium Audio", "Wireless Charging", "Panoramic View Monitor", "Solar Roof Charging"],
+    "useCases": ["Commute"],
+    "values": ["Fuel Efficiency", "Value", "Safety"],
+    "scores": {
+      "performance": 7.8,
+      "comfort": 8.0,
+      "value": 9.2,
+      "tech": 8.5,
+      "safety": 9.5
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "Finally looks beautiful AND drives great!",
+        "content": "The redesign is gorgeous. I get looks everywhere. And the performance is actually pep now. Best commuter car on the planet.",
+        "author": "Dan P."
+      },
+      {
+        "rating": 4,
+        "title": "Crazy mileage, slightly cramped headroom",
+        "content": "Consistently getting 54 mpg. The swept-back roofline looks cool but makes the rear seat headroom tight for taller friends.",
+        "author": "Ami R."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Stunning exterior styling", "Spectacular fuel economy", "Improved engine pep"],
+      "negatives": ["Sloping roof reduces rear headroom", "Somewhat shallow cargo volume"]
+    }
+  },
+  {
+    "id": "subaru-outback",
+    "make": "Subaru",
+    "model": "Outback",
+    "variant": "Onyx Edition XT",
+    "price": 39360,
+    "type": "SUV",
+    "fuelType": "Petrol",
+    "image": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 260,
+      "acceleration": "6.3s",
+      "seating": 5,
+      "cargo": 32.6,
+      "mileage": "22 mpg City / 29 mpg Hwy",
+      "safety": 5
+    },
+    "features": ["Symmetrical AWD", "X-Mode Offroad", "Water-Repellent Seats", "Hands-Free Power Gate", "EyeSight Safety Suite"],
+    "useCases": ["Adventure", "Family"],
+    "values": ["Safety", "Comfort"],
+    "scores": {
+      "performance": 8.0,
+      "comfort": 8.8,
+      "value": 8.5,
+      "tech": 8.0,
+      "safety": 9.9
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "A winter warrior",
+        "content": "Handles blizzards and dirt trails like nothing else. The standard safety alerts have saved me more than once. Comfortable seats for roadtrips.",
+        "author": "Liam K."
+      },
+      {
+        "rating": 4,
+        "title": "Versatile and safe, but sluggish infotainment",
+        "content": "Ground clearance is excellent. The touch screen takes a few seconds to boot up and can lag when using navigation.",
+        "author": "Kendra J."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Legendary AWD performance", "Superb safety features", "Rugged and durable build"],
+      "negatives": ["Laggy infotainment software", "CVT transmission is unexciting"]
+    }
+  },
+  {
+    "id": "bmw-3-series",
+    "make": "BMW",
+    "model": "3 Series",
+    "variant": "330i xDrive",
+    "price": 46500,
+    "type": "Sedan",
+    "fuelType": "Petrol",
+    "image": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 255,
+      "acceleration": "5.4s",
+      "seating": 5,
+      "cargo": 17.0,
+      "mileage": "25 mpg City / 34 mpg Hwy",
+      "safety": 5
+    },
+    "features": ["AWD", "Curved iDrive Screen", "Sport Seats", "Moonroof", "Dynamic Damper Control", "Ambient Lighting"],
+    "useCases": ["Performance", "Commute"],
+    "values": ["Performance", "Technology", "Comfort"],
+    "scores": {
+      "performance": 8.8,
+      "comfort": 8.6,
+      "value": 7.5,
+      "tech": 9.0,
+      "safety": 9.2
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "The benchmark sport sedan",
+        "content": "Tuned perfectly for daily commutes that turn into fun weekend drives. The interior screens are bright and look extremely modern.",
+        "author": "Oliver G."
+      },
+      {
+        "rating": 4,
+        "title": "Excellent drives, high cost of maintenance",
+        "content": "Handling is precise and sharp. Downside is that servicing and options get expensive quickly.",
+        "author": "Taylor R."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Sporty and engaging handling", "Premium modern curved display", "Quiet highway cabin"],
+      "negatives": ["Expensive options packages", "Stiff ride with run-flat tires"]
+    }
+  },
+  {
+    "id": "jeep-wrangler",
+    "make": "Jeep",
+    "model": "Wrangler",
+    "variant": "Rubicon 4-Door",
+    "price": 49395,
+    "type": "SUV",
+    "fuelType": "Petrol",
+    "image": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 285,
+      "acceleration": "6.8s",
+      "seating": 5,
+      "cargo": 31.7,
+      "mileage": "17 mpg City / 23 mpg Hwy",
+      "safety": 3
+    },
+    "features": ["4WD", "Removable Doors & Roof", "Rock Rails", "Disconnecting Sway Bar", "Off-Road Camera"],
+    "useCases": ["Adventure"],
+    "values": ["Performance"],
+    "scores": {
+      "performance": 8.2,
+      "comfort": 6.5,
+      "value": 7.8,
+      "tech": 7.0,
+      "safety": 6.0
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "Nothing else matches its capability",
+        "content": "Take the roof off, hit the trails. Rubicon crawler gear crawled over rocks easily. A ton of fun.",
+        "author": "Clayton M."
+      },
+      {
+        "rating": 3,
+        "title": "Fun on trails, exhausting on highways",
+        "content": "Amazing weekend machine, but the wind noise at 70mph is deafening, and it wanders in lanes. Steering feels very loose on paved roads.",
+        "author": "Melanie P."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Ultimate off-road capability", "Open-air customizability", "Rugged military looks"],
+      "negatives": ["Loud cabin at highway speeds", "Vague steering and rough ride", "Low safety scores"]
+    }
+  },
+  {
+    "id": "volvo-xc90-recharge",
+    "make": "Volvo",
+    "model": "XC90 Recharge",
+    "variant": "Ultimate T8",
+    "price": 79400,
+    "type": "SUV",
+    "fuelType": "Hybrid",
+    "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 455,
+      "acceleration": "5.0s",
+      "seating": 7,
+      "cargo": 85.7,
+      "mileage": "58 MPGe / 32 miles EV range",
+      "safety": 5
+    },
+    "features": ["AWD", "3-Row Seating", "Pilot Assist", "Orrefors Crystal Shifter", "Bowers & Wilkins Sound", "Head-Up Display"],
+    "useCases": ["Family", "Safety", "Performance"],
+    "values": ["Safety", "Comfort", "Technology"],
+    "scores": {
+      "performance": 8.8,
+      "comfort": 9.6,
+      "value": 7.5,
+      "tech": 9.2,
+      "safety": 10.0
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "The ultimate family luxury SUV",
+        "content": "Fits 7 comfortably. I can do my entire daily commute on pure electricity. Audio system is concert-hall standard. Safety gives me total peace of mind.",
+        "author": "Kristina F."
+      },
+      {
+        "rating": 4,
+        "title": "Beautiful design, complex infotainment",
+        "content": "Gorgeous Scandinavian design. The Google-built software is nice but occasionally bugs out or takes a bit to load.",
+        "author": "Nate B."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Industry-leading safety features", "Audiophile-grade audio system", "Pure-electric short commute mode"],
+      "negatives": ["Software glitchiness", "Cramped 3rd-row entry"]
+    }
+  },
+  {
+    "id": "chevrolet-bolt-ev",
+    "make": "Chevrolet",
+    "model": "Bolt EV",
+    "variant": "2LT",
+    "price": 28795,
+    "type": "Hatchback",
+    "fuelType": "Electric",
+    "image": "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 200,
+      "acceleration": "6.5s",
+      "seating": 5,
+      "cargo": 16.6,
+      "mileage": "259 miles range",
+      "safety": 5
+    },
+    "features": ["Apple CarPlay", "Regen on Demand", "HD Surround Vision", "Wireless charging", "Heated Seats & Steering Wheel"],
+    "useCases": ["Commute"],
+    "values": ["Value", "Fuel Efficiency"],
+    "scores": {
+      "performance": 7.6,
+      "comfort": 7.5,
+      "value": 9.8,
+      "tech": 8.0,
+      "safety": 9.0
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "Cheapest way to go EV, and it is great",
+        "content": "Range is exactly as advertised. Acceleration is surprisingly punchy around town. Super easy to park in city spaces.",
+        "author": "Danielle S."
+      },
+      {
+        "rating": 4,
+        "title": "Phenomenal commuter, slow charging",
+        "content": "Great value, cheap to run. The DC fast charging is limited to 55kW, which is slow compared to newer EVs, making it tough for long road trips.",
+        "author": "Tom W."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Highly affordable electric vehicle", "Zippy urban handling", "Spacious interior for footprint"],
+      "negatives": ["Slow DC fast-charging speeds", "Hard plastic cabin details"]
+    }
+  },
+  {
+    "id": "hyundai-ioniq-5",
+    "make": "Hyundai",
+    "model": "Ioniq 5",
+    "variant": "SEL AWD",
+    "price": 49000,
+    "type": "SUV",
+    "fuelType": "Electric",
+    "image": "https://images.unsplash.com/photo-1669023414166-a4cf7c0fd1f2?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 320,
+      "acceleration": "5.0s",
+      "seating": 5,
+      "cargo": 27.2,
+      "mileage": "266 miles range",
+      "safety": 5
+    },
+    "features": ["AWD", "800V Ultra-Fast Charging", "Slide Console", "Hyundai SmartSense", "12.3-inch Dual Screens", "V2L Power Outlets"],
+    "useCases": ["Commute", "Family", "Performance"],
+    "values": ["Technology", "Comfort", "Value"],
+    "scores": {
+      "performance": 8.8,
+      "comfort": 9.2,
+      "value": 8.8,
+      "tech": 9.4,
+      "safety": 9.5
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "Retro spaceship that charges in 18 minutes",
+        "content": "The styling is a masterpiece. The charging is mindblowing - 10% to 80% in under 20 mins. Extremely roomy back seat with a flat floor.",
+        "author": "Zack L."
+      },
+      {
+        "rating": 4,
+        "title": "Amazing comfort, needs a rear wiper",
+        "content": "Smooth, quiet, feels like a luxury car. But there is no rear windshield wiper, so it gets very dirty and hard to see in rain or snow.",
+        "author": "Fiona G."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Futuristic retro-concept styling", "Blazing fast 800V charging", "Plush and airy ride comfort"],
+      "negatives": ["No rear window wiper", "Mediocre highway range efficiency"]
+    }
+  },
+  {
+    "id": "lexus-rx-hybrid",
+    "make": "Lexus",
+    "model": "RX Hybrid",
+    "variant": "RX 350h Premium+",
+    "price": 58750,
+    "type": "SUV",
+    "fuelType": "Hybrid",
+    "image": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80",
+    "specs": {
+      "horsepower": 246,
+      "acceleration": "7.2s",
+      "seating": 5,
+      "cargo": 29.6,
+      "mileage": "37 mpg City / 34 mpg Hwy",
+      "safety": 5
+    },
+    "features": ["AWD", "14-inch Interface Screen", "Mark Levinson Sound", "Thematic Ambient Lighting", "Heated/Ventilated Front Seats"],
+    "useCases": ["Family", "Commute"],
+    "values": ["Comfort", "Safety", "Fuel Efficiency"],
+    "scores": {
+      "performance": 7.6,
+      "comfort": 9.8,
+      "value": 8.0,
+      "tech": 8.8,
+      "safety": 9.8
+    },
+    "reviews": [
+      {
+        "rating": 5,
+        "title": "Quiet comfort and hybrid savings",
+        "content": "The cabin is as quiet as a library. Seats feel like high-end armchairs. The hybrid drive is seamless and averages 36 mpg easily.",
+        "author": "Winston P."
+      },
+      {
+        "rating": 4,
+        "title": "Beautiful cruiser, lack of power feel",
+        "content": "Extremely well put together. If you want sports car handling, look elsewhere. This is built for pure, relaxed cruising.",
+        "author": "Claire T."
+      }
+    ],
+    "sentiment": {
+      "positives": ["Superlative cabin sound isolation", "Impeccable ride compliance", "Strong fuel economy for size"],
+      "negatives": ["Unexciting acceleration", "Intrusive safety alert sounds"]
+    }
+  }
+]
